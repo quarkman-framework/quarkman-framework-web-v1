@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Las utilidades (contrato OpenAPI, calidad, pruebas, build) vienen de quarkman-parent. -->
+  <parent>
+    <groupId>dev.quarkman</groupId>
+    <artifactId>quarkman-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.miempresa</groupId>
+  <artifactId>quarkman-framework-web-v1</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>quarkman-framework-web-v1</name>
+  <description>
+    Proyecto de pruebas del SDK quarkman-web-api 1.0.0, a partir de la API de Clientes.
+  </description>
+  <url>https://github.com/quarkman-framework/quarkman-framework-web-v1</url>
+
+  <scm>
+    <connection>scm:git:https://github.com/quarkman-framework/quarkman-framework-web-v1.git</connection>
+    <developerConnection>scm:git:git@github.com:quarkman-framework/quarkman-framework-web-v1.git</developerConnection>
+    <url>https://github.com/quarkman-framework/quarkman-framework-web-v1</url>
+    <tag>HEAD</tag>
+  </scm>
+
+  <!-- SDK bajo prueba: quarkman-web-api. Trae quarkus-rest, quarkus-rest-jackson,
+       quarkus-hibernate-validator, quarkus-smallrye-health y (via common-api) quarkus-config-yaml.
+       La version la pone quarkman-bom, importado por el Parent. -->
+  <dependencies>
+    <dependency>
+      <groupId>dev.quarkman</groupId>
+      <artifactId>quarkman-web-api</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>io.quarkus.platform</groupId>
+        <artifactId>quarkus-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>build</goal>
+              <goal>generate-code</goal>
+              <goal>generate-code-tests</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

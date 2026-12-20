@@ -1,0 +1,6 @@
+quarkus:
+  application:
+    name: quarkman-framework-web-v1
+  http:
+    port: 18487
+    root-path: /web/v1
